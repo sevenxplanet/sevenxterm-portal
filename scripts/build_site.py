@@ -16,7 +16,14 @@ repo = os.environ["PUBLIC_REPOSITORY"]
 releases = json.loads(subprocess.check_output([
     "gh", "api", f"repos/{repo}/releases?per_page=100"
 ], text=True))
-release = next((r for r in releases if not r["draft"] and not r["prerelease"]), None)
+# Releases created in bulk share the same created_at, so rely on publish time
+# (and id as a tie-breaker) instead of the API's list order.
+eligible = [r for r in releases if not r["draft"] and not r["prerelease"]]
+release = max(
+    eligible,
+    key=lambda r: (r.get("published_at") or r["created_at"], r["id"]),
+    default=None,
+)
 manifest = {}
 if release:
     version = release["tag_name"].removeprefix("v")

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T06:27:28Z",
+  "title": "Design System: SevenXterm Portal",
+  "extensions": {
+    "colorMeta": {
+      "mint": {
+        "role": "primary",
+        "displayName": "薄荷青",
+        "canonical": "#2bf8cb",
+        "tonalRamp": ["#020e0a", "#032b22", "#074e3e", "#0f715b", "#1e987c", "#24bf9c", "#32eac0", "#d5f8ec"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "深墨绿",
+        "canonical": "#010d0d",
+        "tonalRamp": ["#0a0c0c", "#202525", "#3c4444", "#576363", "#778786", "#97a9a8", "#bbcfcf", "#ebf0ef"]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "面板底色",
+        "canonical": "#071818",
+        "tonalRamp": ["#0a0c0c", "#202525", "#3c4444", "#576363", "#778787", "#96a9a9", "#bad0cf", "#eaf0ef"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "分隔线",
+        "canonical": "#24403e",
+        "tonalRamp": ["#090c0c", "#1e2625", "#384544", "#526563", "#718987", "#8faba9", "#b2d2cf", "#e9f0f0"]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "正文白",
+        "canonical": "#f5f8f8",
+        "tonalRamp": ["#0b0b0b", "#232424", "#414343", "#5f6161", "#818484", "#a2a5a5", "#c8cbcb", "#eeeeee"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "说明灰绿",
+        "canonical": "#adbfbe",
+        "tonalRamp": ["#0a0c0b", "#212525", "#3d4444", "#586362", "#798686", "#98a8a8", "#bdcfce", "#ebefef"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "主标题",
+        "purpose": "首屏单行标题"
+      },
+      "headline": {
+        "displayName": "章节标题",
+        "purpose": "功能与下载区标题"
+      },
+      "body": {
+        "displayName": "正文",
+        "purpose": "内容与说明"
+      },
+      "code": {
+        "displayName": "等宽字",
+        "purpose": "按键和命令"
+      }
+    },
+    "shadows": [
+      {
+        "name": "capture",
+        "value": "inset 0 0 0 1px #9efde466, inset 0 1px 1px #e6fffc, 0 -4px 36px #00ffd332, 0 22px 55px #0005",
+        "purpose": "主图边框与光晕"
+      },
+      {
+        "name": "platform-options",
+        "value": "0 14px 48px #0008, inset 0 0 0 1px #ffffff26",
+        "purpose": "平台菜单"
+      }
+    ],
+    "motion": [
+      {
+        "name": "button",
+        "value": "color 150ms, background-color 150ms, border-color 150ms, scale 150ms",
+        "purpose": "按钮状态"
+      },
+      {
+        "name": "underline",
+        "value": "scale 180ms ease-out",
+        "purpose": "选中项下划线"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "shell",
+        "value": "1120px"
+      },
+      {
+        "name": "detail",
+        "value": "960px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      },
+      {
+        "name": "compact",
+        "value": "540px"
+      },
+      {
+        "name": "narrow",
+        "value": "389px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "快捷下载",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "根据平台推荐安装包。",
+      "html": "<a class=\"ds-button-primary\" href=\"#downloads\"><svg width=\"1.22em\" height=\"1.22em\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4\"/></svg>下载 SevenXterm</a>",
+      "css": ".ds-button-primary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;background:none;border:0;padding:0;color:var(--text,#f5f8f8);font:600 16px/1.35 \"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",sans-serif;transition:color 150ms, background-color 150ms, border-color 150ms, scale 150ms;padding:.45em 1.5em;min-height:clamp(48px,3.65vw,54px);border:1px solid #c2d1cf;border-radius:.56em;font-size:clamp(16px,1.25vw,18px);min-width:13.25em;text-decoration:none;font-weight:700;background:linear-gradient(115deg,#fff2,transparent 75%) var(--mint,#2bf8cb);color:var(--ink,#010d0d);border-color:transparent}.ds-button-primary:focus-visible{outline:3px solid var(--mint,#2bf8cb);outline-offset:4px}.ds-button-primary:hover{background-color:#7bfde1}.ds-button-primary:active{scale:.96}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "其他平台",
+      "kind": "button",
+      "refersTo": "button-platform",
+      "description": "展开平台菜单。",
+      "html": "<button class=\"ds-button-platform\" aria-expanded=\"false\"><svg width=\"1.22em\" height=\"1.22em\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m2 8 10-5 10 5-10 5L2 8Zm0 6 10 5 10-5\"/></svg>其他平台<svg width=\"1em\" height=\"1em\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
+      "css": ".ds-button-platform{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;background:none;border:0;padding:0;color:var(--text,#f5f8f8);font:600 16px/1.35 \"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",sans-serif;transition:color 150ms, background-color 150ms, border-color 150ms, scale 150ms;padding:.45em 1.5em;min-height:clamp(48px,3.65vw,54px);border:1px solid #c2d1cf;border-radius:.56em;font-size:clamp(16px,1.25vw,18px);min-width:11em}.ds-button-platform:focus-visible{outline:3px solid var(--mint,#2bf8cb);outline-offset:4px}.ds-button-platform:hover{color:var(--mint,#2bf8cb);border-color:var(--mint,#2bf8cb)}.ds-button-platform:active{scale:.96}.ds-button-platform[aria-expanded=true] svg:last-child{rotate:180deg}@media(prefers-reduced-motion:reduce){.ds-button-platform{transition:none}}"
+    },
+    {
+      "name": "实景入口",
+      "kind": "button",
+      "refersTo": "demo-shortcut",
+      "description": "选中项带下划线。",
+      "html": "<button class=\"ds-demo-shortcut\" aria-pressed=\"true\"><svg width=\"1.4em\" height=\"1.4em\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 5 7 7-7 7m10 0h8\"/></svg>远程终端</button>",
+      "css": ".ds-demo-shortcut{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;background:none;border:0;padding:0;color:var(--text,#f5f8f8);font:600 clamp(15px,1.11vw,16px)/1.35 \"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",sans-serif;transition:color 150ms, background-color 150ms, border-color 150ms, scale 150ms;font-weight:500;gap:.72em;min-height:3.15em;padding:0 .75em}.ds-demo-shortcut:focus-visible{outline:3px solid var(--mint,#2bf8cb);outline-offset:4px}.ds-demo-shortcut:hover,.ds-demo-shortcut:active,.ds-demo-shortcut[aria-pressed=true]{color:var(--mint,#2bf8cb)}.ds-demo-shortcut[aria-pressed=true]{font-weight:700;box-shadow:inset 0 -3px currentColor}@media(prefers-reduced-motion:reduce){.ds-demo-shortcut{transition:none}}"
+    },
+    {
+      "name": "下一张",
+      "kind": "button",
+      "refersTo": "pager",
+      "description": "循环切换演示图。",
+      "html": "<button class=\"ds-pager\" aria-label=\"下一张\"><svg width=\"1.22em\" height=\"1.22em\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-7-7 7 7-7 7\"/></svg></button>",
+      "css": ".ds-pager{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;background:none;border:0;padding:0;color:var(--text,#f5f8f8);font:600 16px/1.35 \"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",sans-serif;transition:color 150ms, background-color 150ms, border-color 150ms, scale 150ms;width:44px;height:44px;background:var(--panel,#071818);box-shadow:inset 0 0 0 1px var(--line,#24403e);border-radius:50%}.ds-pager:focus-visible{outline:3px solid var(--mint,#2bf8cb);outline-offset:4px}.ds-pager:hover{background:var(--line,#24403e);color:var(--mint,#2bf8cb)}.ds-pager:active{scale:.96}@media(prefers-reduced-motion:reduce){.ds-pager{transition:none}}"
+    },
+    {
+      "name": "功能条目",
+      "kind": "button",
+      "refersTo": "feature-toggle",
+      "description": "打开对应说明与截图。",
+      "html": "<button class=\"ds-feature-toggle\" aria-expanded=\"false\">SSH 终端与 Bash 命令提示</button>",
+      "css": ".ds-feature-toggle{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;background:none;border:0;padding:0;color:var(--text,#f5f8f8);font:600 16px/1.35 \"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",sans-serif;transition:color 150ms, background-color 150ms, border-color 150ms, scale 150ms;justify-content:space-between;width:100%;line-height:1.3;gap:12px;padding:1.12em 0;border-block:1px solid var(--line,#24403e);text-align:left}.ds-feature-toggle:focus-visible{outline:3px solid var(--mint,#2bf8cb);outline-offset:4px}.ds-feature-toggle:after{content:'';width:.5em;height:.5em;border:solid currentColor;border-width:0 2px 2px 0;margin-right:.3em;rotate:-45deg}.ds-feature-toggle:hover,.ds-feature-toggle:active,.ds-feature-toggle[aria-expanded=true]{color:var(--mint,#2bf8cb)}.ds-feature-toggle[aria-expanded=true]:after{rotate:45deg}@media(prefers-reduced-motion:reduce){.ds-feature-toggle{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "居中的 SSH 工作窗口",
+    "overview": "深墨绿底上，青绿色山形线条从两侧延伸，给居中的白色标题和下载按钮留出空间。标题末尾的静态光标呼应下方终端。\n\n首屏默认展示 SSH 会话列表和命令输出。访客可以切换任务、放大截图，再查看功能说明或选择安装包。",
+    "keyCharacteristics": [
+      "原有品牌图标与单行中文标题",
+      "五个图文入口与宽幅实景截图"
+    ],
+    "rules": [],
+    "dos": [
+      "Do 沿用 portal/icon.png 作为品牌与站点图标。",
+      "Do 保留截图来源说明、演示数据标注和明文协议提示。"
+    ],
+    "donts": [
+      "Don't 用装饰遮挡会话列表或命令输出。",
+      "Don't 在清单为空时虚构版本号或下载链接。"
+    ]
+  }
+}

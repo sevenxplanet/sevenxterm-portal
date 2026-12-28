@@ -1,5 +1,8 @@
 const preview = document.querySelector("#image-preview");
 const previewImage = preview.querySelector("img");
+const original = preview.querySelector("a");
+const viewport = preview.querySelector(".preview-viewport");
+const zoom = viewport.querySelector("button");
 const title = preview.querySelector("h2");
 const close = preview.querySelector("button");
 let trigger;
@@ -19,11 +22,24 @@ for (const link of document.querySelectorAll("[data-capture]")) {
     const image = link.querySelector("img");
     title.textContent = image.alt;
     previewImage.alt = image.alt;
+    original.href = link.href;
     previewImage.src = link.href;
     preview.showModal();
   });
 }
 
+// Keep the point being inspected in view when switching to native pixels.
+zoom.addEventListener("click", (event) => {
+  const rect = previewImage.getBoundingClientRect();
+  const x = event.detail ? (event.clientX - rect.left) / rect.width : 0.5;
+  const y = event.detail ? (event.clientY - rect.top) / rect.height : 0.5;
+  const magnify = zoom.getAttribute("aria-pressed") !== "true";
+  zoom.setAttribute("aria-pressed", String(magnify));
+  if (magnify) {
+    viewport.scrollLeft = x * previewImage.width - viewport.clientWidth / 2;
+    viewport.scrollTop = y * previewImage.height - viewport.clientHeight / 2;
+  }
+});
 close.addEventListener("click", () => preview.close());
 preview.addEventListener("click", (event) => {
   if (event.target === preview) {
@@ -38,6 +54,8 @@ preview.addEventListener("click", (event) => {
   }
 });
 preview.addEventListener("close", () => {
+  zoom.setAttribute("aria-pressed", "false");
   previewImage.removeAttribute("src");
-  trigger?.focus();
+  original.removeAttribute("href");
+  trigger?.focus({ preventScroll: true });
 });
